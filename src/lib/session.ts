@@ -28,7 +28,7 @@ export async function createSession(userId: string) {
   const session = await encrypt({ userId, expiresAt });
   (await cookies()).set("session", session, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
+    secure: false,
     expires: expiresAt,
     sameSite: "lax",
     path: "/",
