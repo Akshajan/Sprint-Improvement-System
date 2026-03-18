@@ -100,7 +100,7 @@ Sprint-Improvement-System/
 
 ## 👨‍💻 Author
 
-**Akshajan**
+**Akshajan.K**
 
 ---
 
