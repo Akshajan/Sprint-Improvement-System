@@ -1,36 +1,109 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🏃 Sprint Improvement System
 
-## Getting Started
+A modern, full-stack web application that generates **personalized Kerala-style diet plans**, **sprint training programs**, and **stretching routines** based on your fitness metrics and goals.
 
-First, run the development server:
+🌐 **Live App**: [http://43.205.194.55](http://43.205.194.55)
+
+---
+
+## ✨ Features
+
+- **User Authentication** — Secure login/registration with JWT sessions and bcrypt password hashing
+- **Multi-Step Assessment** — Input your age, weight, height, running stats, diet habits, current workout, and 100m sprint goals
+- **Kerala Diet Plans** — Personalized weekly meal plans featuring traditional Kerala cuisine (Puttu, Idiyappam, Appam, Fish Curry, etc.)
+- **Sprint Training Programs** — Beginner and Intermediate 100m sprint plans with structured weekly schedules
+- **Stretching Routines** — Dynamic warm-up and static cool-down exercise plans
+- **Lifestyle Score** — Rates your current fitness habits on a scale of 0–100 and advises you to keep your routine if it's already great
+- **Impossible Speed Guardrails** — Warns if your goal time is faster than the world record (9.58s by Usain Bolt)
+- **Progress History** — Track all your past assessments from the dashboard
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| **Frontend** | Next.js 16 (App Router), React 19, Tailwind CSS 4 |
+| **Backend** | Next.js Server Actions |
+| **Database** | SQLite via Prisma ORM |
+| **Auth** | JWT (jose) + bcrypt password hashing |
+| **Hosting** | AWS EC2 (Ubuntu) + Nginx + PM2 |
+
+---
+
+## 🚀 Getting Started (Local Development)
+
+### Prerequisites
+- Node.js 20+
+- npm
+
+### Setup
 
 ```bash
+# Clone the repository
+git clone https://github.com/Akshajan/Sprint-Improvement-System.git
+cd Sprint-Improvement-System
+
+# Install dependencies
+npm install
+
+# Setup environment variables
+echo 'DATABASE_URL="file:./dev.db"' > .env
+echo 'SESSION_SECRET="your-secret-key"' >> .env
+
+# Generate Prisma client & create database
+npx prisma generate
+npx prisma db push
+
+# Start development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 📁 Project Structure
 
-## Learn More
+```
+Sprint-Improvement-System/
+├── prisma/
+│   ├── schema.prisma          # Database schema (User, ProgressEntry)
+│   └── dev.db                 # SQLite database file
+├── src/
+│   ├── actions/
+│   │   ├── auth.ts            # Login/Register server actions
+│   │   └── progress.ts        # Save/fetch assessment data
+│   ├── app/
+│   │   ├── page.tsx           # Landing page
+│   │   ├── login/page.tsx     # Authentication page
+│   │   ├── dashboard/page.tsx # User dashboard with history
+│   │   ├── assessment/page.tsx# Multi-step input form
+│   │   └── results/[id]/page.tsx # Generated plans display
+│   └── lib/
+│       ├── prisma.ts          # Prisma client singleton
+│       ├── session.ts         # JWT session management
+│       └── recommendationEngine.ts # Diet, workout & stretching logic
+├── package.json
+└── README.md
+```
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 📸 Screenshots
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Landing Page | Assessment Form | Results Page |
+|:---:|:---:|:---:|
+| Modern hero section | Multi-step input form | Diet + Workout + Stretching |
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 👨‍💻 Author
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Akshajan**
+
+---
+
+## 📄 License
+
+This project is open source and available under the [MIT License](LICENSE).
