@@ -1,6 +1,7 @@
 import { getProgressHistory } from "@/actions/progress";
 import Link from "next/link";
 import { formatDistanceToNow } from "date-fns";
+import type { ProgressEntry } from "@prisma/client";
 
 export default async function DashboardPage() {
   const history = await getProgressHistory();
@@ -35,7 +36,7 @@ export default async function DashboardPage() {
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {history.map((entry) => (
+            {history.map((entry: ProgressEntry) => (
               <Link 
                 href={`/results/${entry.id}`} 
                 key={entry.id}
